@@ -1,0 +1,291 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #242424;
+  background: #f3f3f1;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #f3f3f1;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 50px;
+}
+
+.topbar,
+.section-heading,
+.form-heading,
+.card-actions,
+.form-actions {
+  display: flex;
+  align-items: center;
+}
+
+.topbar {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.topbar h1 {
+  margin: 2px 0 0;
+  font-size: 34px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #777;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.reset-button,
+.cancel-button,
+.primary-button,
+.edit-button,
+.delete-button {
+  border-radius: 6px;
+  border: 1px solid #cfcfc8;
+  padding: 9px 13px;
+  background: #fff;
+  color: #333;
+}
+
+.reset-button:hover,
+.cancel-button:hover {
+  background: #ecece7;
+}
+
+.photo-form {
+  margin-bottom: 28px;
+  padding: 18px;
+  border: 1px solid #d8d8d2;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.form-heading {
+  margin-bottom: 14px;
+}
+
+.form-heading h2 {
+  margin: 3px 0 0;
+  font-size: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #555;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-grid input {
+  width: 100%;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid #cfcfc8;
+  border-radius: 6px;
+  background: #fbfbfa;
+  outline: none;
+}
+
+.form-grid input:focus {
+  border-color: #777770;
+  background: #fff;
+}
+
+.form-actions {
+  gap: 8px;
+}
+
+.primary-button {
+  height: 42px;
+  border-color: #333;
+  background: #333;
+  color: #fff;
+}
+
+.primary-button:hover {
+  background: #555;
+}
+
+.cancel-button {
+  height: 42px;
+}
+
+.section-heading {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.section-heading span {
+  color: #777;
+  font-size: 13px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.photo-card {
+  overflow: hidden;
+  border: 1px solid #dadad4;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.photo-image-wrap {
+  height: 190px;
+  overflow: hidden;
+  background: #e4e4df;
+}
+
+.photo-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-content {
+  padding: 13px;
+}
+
+.photo-album {
+  margin: 0 0 5px;
+  color: #777;
+  font-size: 12px;
+}
+
+.photo-content h3 {
+  min-height: 40px;
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 20px;
+  text-transform: capitalize;
+}
+
+.card-actions {
+  gap: 7px;
+}
+
+.edit-button,
+.delete-button {
+  flex: 1;
+  padding: 8px;
+}
+
+.edit-button {
+  border-color: #aaa;
+}
+
+.edit-button:hover {
+  background: #ededE8;
+}
+
+.delete-button {
+  border-color: #d5aaa5;
+  color: #963c32;
+}
+
+.delete-button:hover {
+  background: #f8ecea;
+}
+
+.status-message {
+  padding: 60px 20px;
+  border: 1px dashed #c9c9c2;
+  border-radius: 8px;
+  color: #777;
+  text-align: center;
+}
+
+@media (max-width: 850px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: calc(100% - 20px);
+    padding-top: 20px;
+  }
+
+  .topbar h1 {
+    font-size: 28px;
+  }
+
+  .reset-button {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+
+  .photo-form {
+    padding: 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    grid-column: auto;
+  }
+
+  .form-actions button {
+    flex: 1;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-image-wrap {
+    height: 220px;
+  }
+}
